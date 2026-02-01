@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green City Initiative - Join The Change</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        green: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        .hero-pattern {
+            background-color: #f0fdf4;
+            background-image: radial-gradient(#22c55e 0.5px, transparent 0.5px), radial-gradient(#22c55e 0.5px, #f0fdf4 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.5;
+        }
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #16a34a;
+            color: #fff;
+            text-align: center;
+            border-radius: 50px;
+            padding: 16px;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+        }
+        .toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-white">
+
+    <div id="toast" class="toast">Link copied to clipboard! 🌿</div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i class="fa-solid fa-leaf text-green-600 text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight text-gray-900">GreenCity<span class="text-green-600">Tunisia</span></span>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#vision" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-green-600 transition">Our Vision</a>
+                    <a href="#action" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-green-600 transition">Get Involved</a>
+                    <button onclick="copyCampaignLink()" class="px-4 py-2 border border-green-600 text-green-600 rounded-full text-sm font-medium hover:bg-green-50 transition">
+                        <i class="fa-solid fa-share-nodes mr-2"></i>Share Site
+                    </button>
+                    <a href="#join" class="px-4 py-2 rounded-full bg-green-600 text-white text-sm font-medium hover:bg-green-700 transition shadow-md">Join Us</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative pt-24 pb-16 sm:pt-32 sm:pb-24 overflow-hidden">
+        <div class="absolute inset-0 hero-pattern -z-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 tracking-tight mb-6">
+                Make a Real Difference <br class="hidden sm:block" />
+                <span class="text-green-600">In Your City</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-600">
+                Join the youth movement building a healthier, greener, and more sustainable future. Every small effort creates a big impact.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <button onclick="document.getElementById('join').scrollIntoView({behavior: 'smooth'})" class="px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-green-600 hover:bg-green-700 md:text-lg md:px-10 shadow-lg transition transform hover:-translate-y-1">
+                    Start Planting
+                </button>
+                <button onclick="document.getElementById('vision').scrollIntoView({behavior: 'smooth'})" class="px-8 py-3 border border-gray-300 text-base font-medium rounded-full text-gray-700 bg-white hover:bg-gray-50 md:text-lg md:px-10 shadow-sm transition">
+                    Watch the Video
+                </button>
+            </div>
+            
+            <!-- Hashtags -->
+            <div class="mt-8 flex flex-wrap justify-center gap-3 text-sm font-semibold text-green-700 opacity-80">
+                <span>#GreenCities</span> &bull;
+                <span>#YouthImpact</span> &bull;
+                <span>#Sustainability</span> &bull;
+                <span>#TunisiaYouth</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script/Video Representation Section -->
+    <div id="vision" class="bg-gray-50 py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                
+                <!-- Video Section -->
+                <div class="relative rounded-2xl bg-gray-900 shadow-2xl overflow-hidden aspect-video group" id="video-container">
+                    <!-- Placeholder Image & Play Button -->
+                    <div id="video-placeholder" class="absolute inset-0 cursor-pointer w-full h-full" onclick="playVideo()">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Volunteers planting trees" class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition duration-300">
+                                <i class="fa-solid fa-play text-green-600 text-2xl ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <p class="font-bold text-lg">Campaign Video</p>
+                            <p class="text-sm opacity-80">35 Seconds</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Actual Video Iframe -->
+                    <div id="video-player" class="hidden w-full h-full"></div>
+                </div>
+
+                <!-- The Script Content -->
+                <div class="mt-10 lg:mt-0">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6 font-display italic">Our Public Mission</h2>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-green-100 relative">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-green-600"></div>
+                        <i class="fa-solid fa-quote-left text-green-100 text-6xl absolute top-4 left-6 -z-0"></i>
+                        
+                        <div class="relative z-10">
+                            <p class="text-2xl font-semibold text-gray-800 leading-tight mb-4">
+                                "Join and help make our cities <span class="text-green-600">cleaner, greener, and more sustainable!</span>"
+                            </p>
+                            <p class="text-gray-600 text-xl italic mb-6">
+                                Plant trees, lead local projects, and inspire others to take action.
+                            </p>
+                            
+                            <div class="pt-6 border-t border-gray-100 flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-8 h-8 rounded-full bg-green-600 flex items-center justify-center text-white text-xs">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                    <span class="text-sm font-bold text-gray-500 tracking-wider uppercase">Official Campaign</span>
+                                </div>
+                                <button onclick="copyCampaignLink()" class="text-green-600 hover:text-green-700 font-bold text-sm flex items-center">
+                                    <i class="fa-solid fa-copy mr-2"></i> Copy Sharing Link
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Grid -->
+    <div id="action" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">How You Can Help</h2>
+                <p class="mt-4 text-gray-600">Three ways to get involved immediately.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-green-50 rounded-xl p-8 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-6">
+                        <i class="fa-solid fa-trowel"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Plant Trees</h3>
+                    <p class="text-gray-600">Join our weekend planting drives in urban areas that need green cover the most.</p>
+                </div>
+                <div class="bg-green-50 rounded-xl p-8 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-6">
+                        <i class="fa-solid fa-trash-can-arrow-up"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Clean Streets</h3>
+                    <p class="text-gray-600">Participate in organized cleanup events to restore the beauty of our neighborhoods.</p>
+                </div>
+                <div class="bg-green-50 rounded-xl p-8 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-6">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Lead Projects</h3>
+                    <p class="text-gray-600">Have an idea? We provide resources and volunteers to help you lead your own eco-project.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join Form -->
+    <div id="join" class="bg-green-900 py-16 sm:py-24">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-6">Ready to take action?</h2>
+            <p class="text-green-100 mb-8 text-lg">Sign up for our newsletter to get notified about the next event in your area.</p>
+            
+            <form class="sm:flex justify-center gap-4" onsubmit="event.preventDefault(); showToast('Welcome to the movement! 🌿');">
+                <input type="email" placeholder="Enter your email address" required class="w-full sm:w-auto px-6 py-3 rounded-full text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-400 min-w-[300px]">
+                <button type="submit" class="mt-4 sm:mt-0 w-full sm:w-auto px-8 py-3 bg-green-500 hover:bg-green-400 text-white font-bold rounded-full transition shadow-lg">
+                    Join Now
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="mb-8">
+                <span class="text-white font-bold text-2xl">GreenCity Tunisia</span>
+                <p class="mt-2 text-sm opacity-60 italic">"Making our cities cleaner, greener, and more sustainable."</p>
+            </div>
+            <div class="flex justify-center space-x-8 mb-8">
+                <a href="#" class="hover:text-green-500 transition"><i class="fa-brands fa-instagram text-2xl"></i></a>
+                <a href="#" class="hover:text-green-500 transition"><i class="fa-brands fa-facebook text-2xl"></i></a>
+                <a href="#" class="hover:text-green-500 transition"><i class="fa-brands fa-tiktok text-2xl"></i></a>
+            </div>
+            <div class="text-xs uppercase tracking-widest opacity-40">
+                &copy; 2024 GreenCity Campaign. Public Awareness Project.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function playVideo() {
+            const placeholder = document.getElementById('video-placeholder');
+            const player = document.getElementById('video-player');
+            placeholder.style.display = 'none';
+            player.classList.remove('hidden');
+            // Insert YouTube iframe (Replace IPXIgvJ06GA with your actual Video ID)
+            player.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/IPXIgvJ06GA?autoplay=1" title="Green City Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        }
+
+        function copyCampaignLink() {
+            const url = window.location.href;
+            const tempInput = document.createElement("input");
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("Public link copied to clipboard! 🌿");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.className = "toast show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+    </script>
+
+</body>
+</html>
